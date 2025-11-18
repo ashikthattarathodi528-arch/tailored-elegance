@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Signup - Tailored Elegance</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(to bottom, #ffe4e7, #fff5e2);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .signup-box {
+      background: white;
+      padding: 35px;
+      width: 350px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      text-align: center;
+    }
+
+    .logo-title {
+      font-size: 30px;
+      font-weight: 800;
+      color: #0b2b4a;
+      margin-bottom: 10px;
+    }
+
+    .tagline {
+      color: #555;
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #ff8a80;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      background: #e6736f;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #d45c58;
+    }
+
+    .login-text {
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+    .login-text a {
+      color: #0b2b4a;
+      text-decoration: none;
+      font-weight: bold;
+    }
+  </style>
+
+</head>
+<body>
+
+  <div class="signup-box">
+    <div class="logo-title">CREATE ACCOUNT</div>
+    <div class="tagline">Join Tailored Elegance</div>
+
+    <input id="name" type="text" placeholder="Full Name">
+    <input id="email" type="email" placeholder="Email">
+    <input id="mobile" type="text" placeholder="Mobile Number">
+    <input id="pass" type="password" placeholder="Password">
+    <input id="cpass" type="password" placeholder="Confirm Password">
+
+    <button class="btn" onclick="signup()">SIGN UP</button>
+
+    <div class="login-text">
+      Already have an account? <a href="login.html">Login</a>
+    </div>
+  </div>
+
+  <script>
+  function signup() {
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let mobile = document.getElementById("mobile").value;
+    let pass = document.getElementById("pass").value;
+    let cpass = document.getElementById("cpass").value;
+
+    if (!name || !email || !mobile || !pass || !cpass) {
+      alert("Please fill all fields");
+      return;
+    }
+
+    // NEW: Password must be 6 characters
+    if (pass.length < 6) {
+      alert("Password must be at least 6 characters");
+      return;
+    }
+
+    if (pass !== cpass) {
+      alert("Passwords do not match");
+      return;
+    }
+
+    // Save user data locally (no backend)
+    localStorage.setItem("userEmail", email);
+    localStorage.setItem("userPassword", pass);
+
+    // Redirect to dashboard directly
+    window.location.href = "dashboard.html";
+  }
+</script>
+
+
+</body>
+</html>
